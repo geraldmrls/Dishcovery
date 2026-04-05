@@ -1,0 +1,39 @@
+/* ============================================
+   EmptyState.css
+   Used in: EmptyState.tsx
+   ============================================ */
+
+.empty-state {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.empty-sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Error state — reuse same component with different message */
+.error-state {
+  text-align: center;
+  padding: 2rem;
+  background: #fff5f3;
+  border: 1px solid #f5c8be;
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 14px;
+}

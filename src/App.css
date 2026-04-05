@@ -1,0 +1,38 @@
+/* ============================================
+   App.css — global styles
+   Used in: App.tsx
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Karla:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #fdf8f2;
+  --surface: #ffffff;
+  --border: #ede8df;
+  --text: #1e1a14;
+  --muted: #9a9080;
+  --accent: #c8401a;
+  --accent-light: #fdf0eb;
+  --tag-bg: #f5f0e8;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Karla', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}

@@ -1,0 +1,46 @@
+/* ============================================
+   RecipeGrid.tsx
+   Props to add:
+   - meals: Meal[]
+   - loading: boolean
+   - onSelect: (meal: Meal) => void
+   ============================================ */
+
+import RecipeCard from '../RecipeCard/RecipeCard'
+import './RecipeGrid.css'
+
+function RecipeGrid() {
+  return (
+    <div>
+      <div className="recipe-grid-header">
+        <h2 className="recipe-grid-title">Results</h2>
+        <span className="recipe-grid-count">6 recipes found</span>
+      </div>
+
+      {/* Loading skeleton — uncomment when loading === true */}
+      {/* <div className="recipe-grid">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div className="skeleton-card" key={i}>
+            <div className="skeleton-img" />
+            <div className="skeleton-body">
+              <div className="skeleton-line long" />
+              <div className="skeleton-line short" />
+            </div>
+          </div>
+        ))}
+      </div> */}
+
+      {/* Recipes grid — show when meals.length > 0 */}
+      <div className="recipe-grid">
+        <RecipeCard />
+        <RecipeCard />
+        <RecipeCard />
+        <RecipeCard />
+        <RecipeCard />
+        <RecipeCard />
+      </div>
+    </div>
+  )
+}
+
+export default RecipeGrid

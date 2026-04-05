@@ -1,0 +1,58 @@
+/* ============================================
+   RecipeCard.css
+   Used in: RecipeCard.tsx
+   ============================================ */
+
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.recipe-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-card-body {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.recipe-card-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.recipe-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.recipe-tag {
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.recipe-tag.accent {
+  background: var(--accent-light);
+  color: var(--accent);
+}
