@@ -6,15 +6,21 @@
    - onSelect: (meal: Meal) => void
    ============================================ */
 
-import RecipeCard from '../RecipeCard/RecipeCard'
-import './RecipeGrid.css'
+import RecipeCard from "../Recipecard/Recipecard.tsx";
+import "./RecipeGrid.css";
 
-function RecipeGrid() {
+import type { Meal } from "../../App.tsx";
+
+type RecipeGridProps = {
+  data: Meal[] | null;
+};
+
+function RecipeGrid({ data }: RecipeGridProps) {
   return (
     <div>
       <div className="recipe-grid-header">
         <h2 className="recipe-grid-title">Results</h2>
-        <span className="recipe-grid-count">6 recipes found</span>
+        <span className="recipe-grid-count">{data?.length} recipes found</span>
       </div>
 
       {/* Loading skeleton — uncomment when loading === true */}
@@ -32,15 +38,13 @@ function RecipeGrid() {
 
       {/* Recipes grid — show when meals.length > 0 */}
       <div className="recipe-grid">
-        <RecipeCard />
-        <RecipeCard />
-        <RecipeCard />
-        <RecipeCard />
-        <RecipeCard />
-        <RecipeCard />
+        {data &&
+          data.map((meal) => {
+            return <RecipeCard key={meal.idMeal} meal={meal} />;
+          })}
       </div>
     </div>
-  )
+  );
 }
 
-export default RecipeGrid
+export default RecipeGrid;

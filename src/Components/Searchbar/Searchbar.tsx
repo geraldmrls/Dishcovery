@@ -6,21 +6,44 @@
    - onSearch: () => void
    ============================================ */
 
-import './SearchBar.css'
+import { useState } from "react";
+import "./SearchBar.css";
 
-function SearchBar() {
+type SearchBarProps = {
+  setMealName: (value: string) => void;
+};
+
+function SearchBar({ setMealName }: SearchBarProps) {
+  const [input, setInput] = useState<string>("");
+
+  function getInput(event: React.ChangeEvent<HTMLInputElement>) {
+    const text = event.target.value;
+    setInput(text);
+    console.log(text);
+  }
+
+  function searchButton() {
+    setMealName(input);
+  }
+
   return (
     <div className="search-section">
       <div className="search-row">
         <input
+          value={input}
           className="search-input"
           type="text"
           placeholder="Search recipes... e.g. chicken, pasta, soup"
+          onChange={getInput}
         />
-        <button className="search-btn">Search</button>
+
+        <button 
+          className="search-btn"
+          onClick={searchButton}
+        >Search</button>
       </div>
     </div>
-  )
+  );
 }
 
-export default SearchBar
+export default SearchBar;
