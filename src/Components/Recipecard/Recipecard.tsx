@@ -18,14 +18,14 @@ function RecipeCard({ meal }: RecipeCardProps) {
     <div className="recipe-card">
       <img
         className="recipe-card-img"
-        src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg"
+        src={meal.strMealThumb}
         alt="Recipe"
       />
       <div className="recipe-card-body">
         <h2 className="recipe-card-name">{meal.strMeal}</h2>
         <div className="recipe-card-tags">
-          <span className="recipe-tag accent">Italian</span>
-          <span className="recipe-tag">Chicken</span>
+          <span className="recipe-tag accent">{meal.strArea}</span>
+          <span className="recipe-tag">{meal.strCategory}</span>
         </div>
       </div>
     </div>

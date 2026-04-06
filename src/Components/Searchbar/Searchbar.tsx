@@ -24,6 +24,10 @@ function SearchBar({ setMealName }: SearchBarProps) {
 
   function searchButton() {
     setMealName(input);
+    setTimeout(() => {
+      setInput("")
+    }, 500);
+
   }
 
   return (
