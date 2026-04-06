@@ -5,7 +5,7 @@
    - onClick: (meal: Meal) => void
    ============================================ */
 
-import "./RecipeCard.css";
+import "./Recipecard.css";
 
 import type { Meal } from "../../App";
 

@@ -5,16 +5,26 @@
    - message?: string — custom message
    ============================================ */
 
-import './EmptyState.css'
+import "./Emptystate.css";
+import type { Meal } from "../../App";
 
-function EmptyState() {
-  return (
-    <div className="empty-state">
-      <span className="empty-icon">🍽️</span>
-      <p className="empty-title">Search for a recipe</p>
-      <p className="empty-sub">Try "chicken", "pasta", "soup" or any ingredient</p>
-    </div>
-  )
+type EmptyState = {
+  error: boolean;
+  data: Meal[] | null;
+};
+
+function EmptyState({ error, data }: EmptyState) {
+  if (error || data === null) {
+    return (
+      <div className="empty-state">
+        <span className="empty-icon">🍽️</span>
+        <p className="empty-title">Search for a recipe</p>
+        <p className="empty-sub">
+          Try "chicken", "pasta", "soup" or any ingredient
+        </p>
+      </div>
+    );
+  }
 }
 
-export default EmptyState
+export default EmptyState;

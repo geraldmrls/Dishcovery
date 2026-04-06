@@ -113,7 +113,7 @@ function App() {
       {/* <RecipeDetail /> */}
 
       {/* Empty state — show before first search */}
-      <EmptyState />
+      <EmptyState error={error} data={data}/>
     </div>
   );
 }

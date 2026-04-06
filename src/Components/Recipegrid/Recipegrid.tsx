@@ -7,7 +7,7 @@
    ============================================ */
 
 import RecipeCard from "../Recipecard/Recipecard.tsx";
-import "./RecipeGrid.css";
+import "./Recipegrid.css";
 
 import type { Meal } from "../../App.tsx";
 
@@ -18,10 +18,14 @@ type RecipeGridProps = {
 function RecipeGrid({ data }: RecipeGridProps) {
   return (
     <div>
-      <div className="recipe-grid-header">
-        <h2 className="recipe-grid-title">Results</h2>
-        <span className="recipe-grid-count">{data?.length} recipes found</span>
-      </div>
+      {data !== null && (
+        <div className="recipe-grid-header">
+          <h2 className="recipe-grid-title">Results</h2>
+          <span className="recipe-grid-count">
+            {data?.length} recipes found
+          </span>
+        </div>
+      )}
 
       {/* Loading skeleton — uncomment when loading === true */}
       {/* <div className="recipe-grid">

@@ -10,7 +10,7 @@
    loop through them and filter out empty ones.
    ============================================ */
 
-import './RecipeDetail.css'
+import './Recipedetail.css'
 
 function RecipeDetail() {
   return (

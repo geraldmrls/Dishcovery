@@ -7,7 +7,7 @@
    ============================================ */
 
 import { useState } from "react";
-import "./SearchBar.css";
+import "./Searchbar.css"
 
 type SearchBarProps = {
   setMealName: (value: string) => void;
