@@ -4,7 +4,7 @@ import axios from "axios";
 import SearchBar from "./Components/Searchbar/Searchbar.tsx";
 import RecipeGrid from "./Components/Recipegrid/Recipegrid.tsx";
 import EmptyState from "./Components/Emptystate/Emptystate.tsx";
-// import RecipeDetail from './Components/Recipedetail/Recipedetail.tsx'
+import RecipeDetail from './Components/Recipedetail/Recipedetail.tsx'
 
 import "./App.css";
 import "./Appheader.css";
@@ -67,18 +67,19 @@ export interface Meal {
 
 function App() {
   const [data, setData] = useState<Meal[] | null>(null);
+  const [dataDetails, setDataDetails] = useState<Meal | null>(null);
   const [mealName, setMealName] = useState<string>("");
   const [error, setError] = useState<boolean>(false);
+  const [mealId, setMealId] = useState<string | null>(null);
 
+  // data names
   useEffect(() => {
     const fetchData = async () => {
-      if(mealName==="") return
+      if (mealName === "") return;
       try {
-        const response = await axios.get(
-          `https://www.themealdb.com/api/json/v1/1/search.php?s=${mealName}`,
-        );
+        const response = await axios.get(`https://www.themealdb.com/api/json/v1/1/search.php?s=${mealName}`);
         setData(response.data.meals);
-        console.log(response.data);
+
       } catch {
         setError(true);
         setData(null);
@@ -87,9 +88,25 @@ function App() {
     fetchData();
   }, [mealName]);
 
-  useEffect(()=>{
-    console.log(data)
-  }, [data])
+  // data name by id
+  useEffect(() => {
+    const fetchRecipeDetails = async () => {
+      if (!mealId) return;
+      try {
+        const response = await axios.get(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`);
+        setDataDetails(response.data.meals[0]);
+        console.log(response.data.meals)
+      } catch {
+        setError(true);
+        setData(null);
+      }
+    };
+    fetchRecipeDetails();
+  }, [mealId]);
+
+  useEffect(() => {
+    console.log(mealId);
+  }, [mealId]);
 
   return (
     <div className="app">
@@ -107,13 +124,13 @@ function App() {
       <SearchBar setMealName={setMealName} />
 
       {/* Grid — show when recipes exist and no recipe is selected */}
-      <RecipeGrid data={data}/>
+      {!mealId && <RecipeGrid data={data} setMealId={setMealId} />}
 
       {/* Detail — show when a recipe is selected */}
-      {/* <RecipeDetail /> */}
+      {mealId && <RecipeDetail dataDetails={dataDetails}/>}
 
       {/* Empty state — show before first search */}
-      <EmptyState error={error} data={data}/>
+      <EmptyState error={error} data={data} />
     </div>
   );
 }

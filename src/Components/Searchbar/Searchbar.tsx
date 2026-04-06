@@ -19,7 +19,6 @@ function SearchBar({ setMealName }: SearchBarProps) {
   function getInput(event: React.ChangeEvent<HTMLInputElement>) {
     const text = event.target.value;
     setInput(text);
-    console.log(text);
   }
 
   function searchButton() {
@@ -28,6 +27,12 @@ function SearchBar({ setMealName }: SearchBarProps) {
       setInput("")
     }, 500);
 
+  }
+
+  function handleEnter(event: React.KeyboardEvent<HTMLInputElement>){
+    if(event.key==="Enter"){
+      searchButton()
+    }
   }
 
   return (
@@ -39,6 +44,7 @@ function SearchBar({ setMealName }: SearchBarProps) {
           type="text"
           placeholder="Search recipes... e.g. chicken, pasta, soup"
           onChange={getInput}
+          onKeyDown={handleEnter}
         />
 
         <button 

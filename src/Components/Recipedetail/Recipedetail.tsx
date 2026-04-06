@@ -10,75 +10,85 @@
    loop through them and filter out empty ones.
    ============================================ */
 
-import './Recipedetail.css'
+import "./Recipedetail.css";
 
-function RecipeDetail() {
+import type { Meal } from "../../App";
+
+type RecipeDetailProps = {
+  dataDetails: Meal | null;
+};
+
+function RecipeDetail({ dataDetails }: RecipeDetailProps) {
+  function renderIngredients() {
+    if (dataDetails) {
+      const ingredients = Array.from({ length: 20 }, (_, i) => ({
+        ingredient: dataDetails[`strIngredient${i + 1}` as keyof Meal],
+        measure: dataDetails[`strMeasure${i + 1}` as keyof Meal],
+      })).filter((item) => item.ingredient !== "" && item.ingredient !== null);
+
+      return (
+        <>
+          {ingredients.map((item, i) => (
+            <div className="ingredient-item" key={i}>
+              <span className="ingredient-dot"></span>
+              <span>{item.ingredient}</span>
+              <span className="ingredient-measure">— {item.measure}</span>
+            </div>
+          ))}
+        </>
+      );
+    }
+  }
+
   return (
-    <div className="detail-wrapper">
+    <>
+      {dataDetails && (
+        <div className="detail-wrapper">
+          <button className="back-btn">← Back to results</button>
 
-      <button className="back-btn">← Back to results</button>
+          <div className="detail-layout">
+            {/* Left — image */}
+            <img
+              className="detail-img"
+              src={dataDetails.strMealThumb}
+              alt="Chicken Parmesan"
+            />
 
-      <div className="detail-layout">
+            {/* Right — info */}
+            <div>
+              <p className="detail-category">
+                {dataDetails.strArea} · {dataDetails.strCategory}
+              </p>
+              <h1 className="detail-name">{dataDetails.strMeal}</h1>
+              <p className="detail-origin">Origin: {dataDetails.strArea}</p>
 
-        {/* Left — image */}
-        <img
-          className="detail-img"
-          src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg"
-          alt="Chicken Parmesan"
-        />
+              {/* Ingredients */}
+              <p className="detail-section-title">Ingredients</p>
+              <div className="ingredients-grid">
+                {renderIngredients()}
+              </div>
 
-        {/* Right — info */}
-        <div>
-          <p className="detail-category">Italian · Chicken</p>
-          <h1 className="detail-name">Chicken Parmesan</h1>
-          <p className="detail-origin">Origin: Italian</p>
+              {/* Instructions */}
+              <p className="detail-section-title">Instructions</p>
+              <p className="instructions-text">
+                {dataDetails.strInstructions}
+              </p>
 
-          {/* Ingredients */}
-          <p className="detail-section-title">Ingredients</p>
-          <div className="ingredients-grid">
-            <div className="ingredient-item">
-              <span className="ingredient-dot"></span>
-              <span>Chicken Breast</span>
-              <span className="ingredient-measure">— 2 pieces</span>
-            </div>
-            <div className="ingredient-item">
-              <span className="ingredient-dot"></span>
-              <span>Parmesan</span>
-              <span className="ingredient-measure">— 100g</span>
-            </div>
-            <div className="ingredient-item">
-              <span className="ingredient-dot"></span>
-              <span>Tomato Sauce</span>
-              <span className="ingredient-measure">— 1 cup</span>
-            </div>
-            <div className="ingredient-item">
-              <span className="ingredient-dot"></span>
-              <span>Breadcrumbs</span>
-              <span className="ingredient-measure">— 1/2 cup</span>
+              {/* YouTube link */}
+              <a
+                className="youtube-btn"
+                href={dataDetails.strYoutube}
+                target="_blank"
+                rel="noreferrer"
+              >
+                ▶ Watch on YouTube
+              </a>
             </div>
           </div>
-
-          {/* Instructions */}
-          <p className="detail-section-title">Instructions</p>
-          <p className="instructions-text">
-            Preheat oven to 425°F. Pound chicken breasts to even thickness.
-            Coat in breadcrumbs and parmesan. Bake for 20 minutes until golden.
-            Top with tomato sauce and mozzarella and bake for another 5 minutes.
-          </p>
-
-          {/* YouTube link */}
-          <a
-            className="youtube-btn"
-            href="https://youtube.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            ▶ Watch on YouTube
-          </a>
         </div>
-      </div>
-    </div>
-  )
+      )}
+    </>
+  );
 }
 
-export default RecipeDetail
+export default RecipeDetail;

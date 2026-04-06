@@ -13,9 +13,10 @@ import type { Meal } from "../../App.tsx";
 
 type RecipeGridProps = {
   data: Meal[] | null;
+  setMealId: (value: string) =>void
 };
 
-function RecipeGrid({ data }: RecipeGridProps) {
+function RecipeGrid({ data, setMealId}: RecipeGridProps) {
   return (
     <div>
       {data !== null && (
@@ -44,7 +45,7 @@ function RecipeGrid({ data }: RecipeGridProps) {
       <div className="recipe-grid">
         {data &&
           data.map((meal) => {
-            return <RecipeCard key={meal.idMeal} meal={meal} />;
+            return <RecipeCard key={meal.idMeal} meal={meal} setMealId={setMealId}/>;
           })}
       </div>
     </div>

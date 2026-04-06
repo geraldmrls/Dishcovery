@@ -11,11 +11,12 @@ import type { Meal } from "../../App";
 
 type RecipeCardProps = {
   meal: Meal
+  setMealId: (value: string)=>void
 };
 
-function RecipeCard({ meal }: RecipeCardProps) {
+function RecipeCard({ meal, setMealId }: RecipeCardProps) {
   return (
-    <div className="recipe-card">
+    <div className="recipe-card" onClick={()=>setMealId(meal.idMeal)}>
       <img
         className="recipe-card-img"
         src={meal.strMealThumb}
