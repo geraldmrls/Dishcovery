@@ -95,17 +95,12 @@ function App() {
       try {
         const response = await axios.get(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`);
         setDataDetails(response.data.meals[0]);
-        console.log(response.data.meals)
       } catch {
         setError(true);
         setData(null);
       }
     };
     fetchRecipeDetails();
-  }, [mealId]);
-
-  useEffect(() => {
-    console.log(mealId);
   }, [mealId]);
 
   return (
@@ -127,7 +122,7 @@ function App() {
       {!mealId && <RecipeGrid data={data} setMealId={setMealId} />}
 
       {/* Detail — show when a recipe is selected */}
-      {mealId && <RecipeDetail dataDetails={dataDetails}/>}
+      {mealId && <RecipeDetail dataDetails={dataDetails} setMealId={setMealId}/>}
 
       {/* Empty state — show before first search */}
       <EmptyState error={error} data={data} />

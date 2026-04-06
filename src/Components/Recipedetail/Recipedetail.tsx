@@ -16,9 +16,10 @@ import type { Meal } from "../../App";
 
 type RecipeDetailProps = {
   dataDetails: Meal | null;
+  setMealId: (value: string | null)=>void
 };
 
-function RecipeDetail({ dataDetails }: RecipeDetailProps) {
+function RecipeDetail({ dataDetails, setMealId }: RecipeDetailProps) {
   function renderIngredients() {
     if (dataDetails) {
       const ingredients = Array.from({ length: 20 }, (_, i) => ({
@@ -40,11 +41,17 @@ function RecipeDetail({ dataDetails }: RecipeDetailProps) {
     }
   }
 
+  function returnToResults(){
+    setMealId(null)
+  }
+
   return (
     <>
       {dataDetails && (
         <div className="detail-wrapper">
-          <button className="back-btn">← Back to results</button>
+          <button className="back-btn"
+            onClick={returnToResults}
+          >← Back to results</button>
 
           <div className="detail-layout">
             {/* Left — image */}
